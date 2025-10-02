@@ -1,0 +1,220 @@
+:root{
+  /* Cores padrão */
+  --bg:#f4f4f4; /* Fundo mais claro */
+  --fg:#333333; /* Texto mais escuro para contraste */
+  --accent:#007bff; /* Azul primário para destaque */
+  --muted:#6c757d; /* Cinza para texto secundário */
+  --focus:#ffc107; /* Amarelo para foco (acessibilidade) */
+  --card-bg:#ffffff; /* Fundo do cartão */
+  --border-color:#e1e1e1; /* Cor da borda suave */
+
+  /* Acessibilidade */
+  --font-size:16px; 
+  --spacing:1.5rem; /* Espaçamento padrão ligeiramente maior */
+  --radius:8px; /* Raio de borda padrão */
+}
+
+/* Alto contraste: atualiza fundo, texto, cards e inputs */
+[data-high-contrast="true"]{
+  --bg:#12183d;
+  --fg:#fff;
+  --accent:#ffd600;
+  --muted:#fff;
+  --focus:#ffd600;
+  --card-bg:#1e295a; /* Fundo do cartão em alto contraste */
+  --border-color:var(--fg);
+}
+
+[data-large-font="true"]{ --font-size:1.125rem; } /* 18px */
+[data-wide-spacing="true"]{ --spacing:2rem; }
+
+*{box-sizing:border-box}
+html,body{
+  height:100%;
+  font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif; 
+  background:var(--bg); 
+  color:var(--fg); 
+  font-size:var(--font-size);
+  line-height: 1.6; /* Melhor legibilidade */
+} 
+
+.skip-link{
+  position:absolute;
+  left:-9999px; /* Oculta totalmente */
+  padding:.75rem 1rem;
+  background:var(--focus);
+  color:var(--fg);
+  text-decoration: none;
+  z-index: 1000;
+  border-radius: var(--radius);
+}
+.skip-link:focus{
+  left:1rem;
+  top:1rem;
+}
+
+header{
+  background:var(--card-bg); /* O header usa o fundo do card */
+  padding:var(--spacing);
+  border-bottom:3px solid var(--accent); /* Borda mais grossa de destaque */
+  text-align: center;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05); /* Sombra mais moderna */
+}
+
+#site-title{
+  color:var(--accent);
+  margin-bottom: .25rem;
+  font-size: 2rem;
+}
+
+#tagline{
+  color:var(--muted);
+  margin-top: 0;
+}
+
+main{
+  padding:var(--spacing);
+  max-width:1200px; /* Largura máxima um pouco maior */
+  margin:0 auto;
+  padding-bottom: 4rem; /* Espaçamento no final */
+}
+
+/* Card agora respeita alto contraste e tem um visual mais moderno */
+.card{
+  background:var(--card-bg);
+  color:var(--fg);
+  padding:var(--spacing); /* Usa variável de espaçamento */
+  border-radius:var(--radius);
+  margin-bottom:var(--spacing);
+  box-shadow:0 4px 12px rgba(0,0,0,0.08); /* Sombra mais suave */
+  border:1px solid var(--border-color);
+}
+
+.card h2 {
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: .5rem;
+    margin-top: 0;
+}
+
+.controls{
+  display:flex;
+  gap:.75rem; /* Aumenta o gap para melhor toque */
+  flex-wrap:wrap;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+button, select, input[type="range"], input[type="number"], .alerts li{
+  padding:.75rem 1rem; /* Padding maior para melhor toque/clique */
+  border:1px solid var(--fg);
+  border-radius:var(--radius);
+  background:var(--card-bg);
+  color:var(--fg);
+  cursor:pointer;
+  font-size: inherit; /* Respeita o tamanho da fonte */
+  transition: background 0.3s, border-color 0.3s;
+}
+
+button:hover, button:focus {
+    background: var(--bg);
+    border-color: var(--accent);
+}
+
+input[type="range"] {
+  width: 100%;
+  cursor: grab;
+}
+
+/* Estilização específica para o formulário */
+#forecast-form label {
+    display: block;
+    margin-top: 1rem;
+    margin-bottom: .25rem;
+    font-weight: bold;
+    color: var(--accent);
+}
+#forecast-form input[type="number"] {
+    width: 100%;
+}
+
+#calc {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+    margin-top: 1.5rem;
+    font-weight: bold;
+}
+#calc:hover, #calc:focus {
+    background: #0056b3; /* Cor mais escura para hover */
+    border-color: #0056b3;
+}
+
+/* Grid responsivo */
+.grid{
+  display:grid;
+  grid-template-columns: 1fr; /* Padrão de coluna única para móvel */
+  gap:var(--spacing);
+}
+
+@media (min-width: 768px) {
+  .grid{
+      grid-template-columns:2fr 1fr; /* Layout para desktop */
+  }
+}
+
+.map{
+  height:360px;
+  background:#e6f7f7;
+  border:2px dashed var(--accent);
+  display:flex;align-items:center;justify-content:center;
+  border-radius: var(--radius);
+}
+
+/* Alertas */
+.alerts{list-style:none;padding:0;margin:0}
+.alerts li{
+  padding:1rem;
+  border-left:5px solid #ef4444; /* Vermelho forte para alerta */
+  background:#fff7f7;
+  margin-bottom:.5rem;
+  color:var(--fg);
+  border-radius: var(--radius);
+}
+
+[data-high-contrast="true"] .alerts li{
+  background: #4b0000;
+}
+
+/* Estilos específicos para diferentes níveis de risco (melhor feedback visual) */
+/* Estes estilos devem ser aplicados via JS */
+.alerts li.low-risk {
+  border-left-color: #10b981; /* Verde */
+  background: #f0fdf4;
+}
+[data-high-contrast="true"] .alerts li.low-risk{
+  background: #0a4f32;
+}
+
+.alerts li.moderate-risk {
+  border-left-color: #f59e0b; /* Amarelo/Laranja */
+  background: #fffbeb;
+}
+[data-high-contrast="true"] .alerts li.moderate-risk{
+  background: #5c3c00;
+}
+
+.alerts li.high-risk {
+  border-left-color: #ef4444; /* Vermelho */
+  background: #fff7f7;
+}
+[data-high-contrast="true"] .alerts li.high-risk{
+  background: #4b0000;
+}
+
+
+footer{
+  text-align:center;
+  color:var(--muted);
+  padding: 1rem 0;
+  border-top: 1px solid var(--border-color);
+}
